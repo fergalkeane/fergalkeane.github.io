@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<!-- Locked case study: keep out of search indexes. Delete this line if the password gate is removed. -->
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlueDrop Medical Case Study · Fergal Keane</title>
+<style>
+@font-face{font-family:'Archivo';src:url('../fonts/Archivo-Variable.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:'Archivo';src:url('../fonts/Archivo-Italic-Variable.ttf') format('truetype');font-weight:100 900;font-style:italic;font-display:swap;}
+@font-face{font-family:'JetBrains Mono';src:url('../fonts/JetBrainsMono-Variable.ttf') format('truetype');font-weight:100 800;font-style:normal;font-display:swap;}
+@font-face{font-family:'Exo';src:url('../fonts/Exo-Variable.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:'Inter';src:url('../fonts/Inter-Variable.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{
+  font-family:'Space Grotesk';
+  src:url('../fonts/SpaceGrotesk-VariableFont_wght.ttf') format('truetype');
+  font-weight:300 700;font-style:normal;font-display:swap;
+}
+:root{
+  --font-display:'Space Grotesk','Archivo',system-ui,sans-serif;
+  --font-sans:'Archivo',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --ink:#0d0d0d;--ink-soft:#1a1a1a;--muted:#8a8a8a;--muted-2:#b5b5b5;
+  --line:#e6e6e6;--line-soft:#efefef;--paper:#fff;--paper-2:#f5f8fa;
+  --accent:#2a8fc4;            /* BlueDrop link blue */
+  --light:#49B7E9;             /* BlueDrop light */
+  --dark:#205269;             /* BlueDrop dark */
+  --turq:#40F5CC;             /* BlueDrop turquoise */
+  --royal:#405CF5;           /* BlueDrop royal */
+  --ketchup:#E85F71;         /* Ketchup CTA */
+  --maxw:1360px;--pad:56px;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+a{color:inherit;text-decoration:none;}
+img{display:block;max-width:100%;}
+::selection{background:var(--light);color:#fff;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);}
+.lbl{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);}
+.accent{color:var(--accent);}
+
+/* —— NAV —— */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line-soft);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;}
+.brand{display:flex;align-items:baseline;gap:12px;}
+.brand b{font-family:var(--font-display);font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;}
+.brand span{font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;color:var(--muted);}
+.nav-links{display:flex;align-items:center;gap:34px;}
+.nav-links a{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);position:relative;padding:4px 0;}
+.nav-links a:hover{color:var(--ink);}
+.nav-toggle{display:none;}
+
+/* —— BACK —— */
+.backbar{padding:30px var(--pad) 0;}
+.back-link{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+.back-link:hover{color:var(--accent);}
+
+/* —— HERO —— */
+.hero{padding:22px 0 0;}
+.hero-banner{position:relative;border-radius:16px;overflow:hidden;min-height:clamp(420px,48vw,580px);display:flex;background:var(--dark);}
+.hero-banner img.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(104deg,rgba(20,46,60,.94) 0%,rgba(24,62,84,.78) 44%,rgba(32,82,105,.28) 100%);z-index:1;}
+.hero-content{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:clamp(34px,4vw,60px);width:100%;color:#fff;}
+.hero-content .lbl{color:rgba(255,255,255,.62);}
+.hero-crown{display:flex;align-items:center;gap:13px;margin-bottom:4px;}
+.hero-crown svg{color:var(--light);}
+.hero-crown .est{font-family:var(--font-mono);font-size:11px;letter-spacing:.3em;color:var(--light);text-transform:uppercase;}
+.hero-title{font-family:var(--font-display);font-weight:800;font-size:clamp(52px,8.4vw,108px);line-height:.92;letter-spacing:-.03em;margin:14px 0 16px;}
+.hero-title span{font-weight:300;}
+.hero-tagline{font-size:clamp(15px,1.5vw,19px);color:rgba(255,255,255,.86);font-weight:400;letter-spacing:.01em;max-width:48ch;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:clamp(38px,6vw,90px);}
+.hero-meta .lbl{color:rgba(255,255,255,.5);margin-bottom:8px;}
+.hero-meta .mv{font-size:15px;color:#fff;font-weight:500;}
+
+/* —— CASE BODY —— */
+.case-body{padding:84px 0 0;}
+.case-grid{display:grid;grid-template-columns:minmax(220px,290px) 1fr;column-gap:clamp(40px,6vw,104px);align-items:start;}
+.case-meta{display:flex;flex-direction:column;gap:34px;}
+.meta-item .meta-val{font-size:17px;color:var(--ink);font-weight:400;margin:9px 0 0;}
+.check-list{list-style:none;margin:11px 0 0;padding:0;display:flex;flex-direction:column;gap:13px;}
+.check-list li{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:500;color:var(--ink-soft);}
+.check-list svg{flex:none;color:var(--accent);}
+.meta-divider{height:1px;background:var(--line);margin:4px 0;}
+.stats{display:flex;gap:44px;}
+.stat-num{font-family:var(--font-display);font-weight:800;font-size:38px;letter-spacing:-.03em;margin:0 0 6px;color:var(--dark);}
+
+.case-content{display:flex;flex-direction:column;gap:64px;}
+.case-block .lbl{display:block;margin-bottom:18px;}
+.case-h{font-family:var(--font-display);font-weight:300;font-size:clamp(27px,3.3vw,40px);line-height:1.15;letter-spacing:-.015em;color:var(--ink);margin:0 0 22px;max-width:20ch;}
+.case-p{font-size:16px;line-height:1.65;color:var(--muted);max-width:58ch;margin:0;}
+.case-p + .case-p{margin-top:18px;}
+
+/* —— IMPACT —— */
+.impact{background:var(--dark);color:#fff;border-radius:4px;padding:clamp(40px,5vw,68px);position:relative;overflow:hidden;}
+.impact::after{content:"";position:absolute;right:-40px;bottom:-40px;width:220px;height:220px;border:1px solid rgba(73,183,233,.4);border-radius:50%;}
+.impact .lbl{color:rgba(255,255,255,.45);display:block;margin-bottom:30px;}
+.impact h2{font-family:var(--font-display);font-weight:800;font-size:clamp(28px,3.7vw,48px);line-height:1.12;letter-spacing:-.02em;margin:0;max-width:18ch;position:relative;z-index:1;}
+.impact h2 em{font-style:normal;color:var(--light);}
+
+/* —— SECTIONS —— */
+.case-section{padding:96px 0 0;}
+.sec-head .lbl{display:block;margin-bottom:20px;}
+.sec-title{font-family:var(--font-display);font-weight:300;font-size:clamp(27px,3.3vw,40px);line-height:1.12;letter-spacing:-.015em;margin:0 0 14px;max-width:22ch;}
+.sec-lead{font-size:16px;line-height:1.65;color:var(--muted);max-width:62ch;margin:0;}
+
+/* —— SYMBOL / CONSTRUCTION —— */
+.symbol{margin-top:clamp(44px,5vw,72px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,3vw,40px);align-items:stretch;}
+.panel{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;}
+.panel.dark{background:#1a1a1a;border-color:#1a1a1a;}
+.panel-pad{padding:clamp(22px,2.4vw,32px);}
+.panel-pad .lbl{display:block;margin-bottom:6px;}
+.panel-pad.dark .lbl{color:rgba(255,255,255,.45);}
+.panel-pad h3{font-family:var(--font-display);font-weight:600;font-size:19px;letter-spacing:-.01em;margin:0;color:var(--ink);}
+.panel-pad.dark h3{color:#fff;}
+.panel img{width:100%;height:auto;display:block;}
+.panel .img-frame{padding:clamp(8px,1.5vw,20px);}
+.construct-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,3vw,40px);margin-top:clamp(28px,3vw,40px);}
+@media(max-width:880px){.symbol{grid-template-columns:1fr;}.construct-pair{grid-template-columns:1fr;}}
+
+/* —— LOCKUPS —— */
+.lockups{margin-top:clamp(44px,5vw,72px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,3vw,40px);}
+.lockups .panel .img-frame{display:flex;align-items:center;justify-content:center;min-height:240px;}
+@media(max-width:760px){.lockups{grid-template-columns:1fr;}}
+
+/* —— PALETTE —— */
+.palette{margin-top:clamp(40px,4vw,60px);display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.sw{padding:26px 20px 22px;display:flex;flex-direction:column;justify-content:flex-end;min-height:188px;color:#fff;}
+.sw .sw-name{font-family:var(--font-display);font-weight:600;font-size:15px;margin:0 0 4px;}
+.sw .sw-hex{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;opacity:.85;}
+@media(max-width:760px){.palette{grid-template-columns:1fr 1fr;}.sw{min-height:128px;}}
+@media(max-width:440px){.palette{grid-template-columns:1fr;}}
+
+/* —— WEB SHOTS —— */
+.webshots{display:flex;flex-direction:column;gap:clamp(56px,7vw,96px);margin-top:clamp(44px,5vw,72px);}
+.shot{display:grid;grid-template-columns:minmax(210px,280px) 1fr;column-gap:clamp(34px,5vw,72px);align-items:start;}
+.shot .shot-cap{grid-column:1;}
+.shot > *:not(.shot-cap){grid-column:2;}
+.shot.flip{grid-template-columns:1fr minmax(210px,280px);}
+.shot.flip .shot-cap{grid-column:2;}
+.shot.flip > *:not(.shot-cap){grid-column:1;}
+.shot-cap{position:sticky;top:96px;}
+.shot-num{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--accent);margin:0 0 18px;}
+.shot-cap h3{font-family:var(--font-display);font-weight:600;font-size:clamp(21px,2vw,26px);line-height:1.1;letter-spacing:-.01em;margin:0 0 16px;}
+.shot-cap p{font-size:14.5px;line-height:1.62;color:var(--muted);margin:0;max-width:34ch;}
+.shot-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;}
+.shot-tags span{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink-soft);border:1px solid var(--line);padding:6px 10px;background:var(--paper-2);}
+
+.frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 1px rgba(20,46,60,.04),0 24px 56px -28px rgba(20,46,60,.30);}
+.frame-bar{display:flex;align-items:center;gap:7px;height:38px;padding:0 16px;border-bottom:1px solid var(--line-soft);background:var(--paper-2);}
+.frame-bar i{width:10px;height:10px;border-radius:50%;background:#d9d9d9;display:block;}
+.frame-bar .fb-url{display:none;}
+.frame.scroll{max-height:680px;overflow:hidden;position:relative;}
+.frame.scroll .scroll-body{max-height:642px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--light) transparent;}
+.frame.scroll .scroll-body::-webkit-scrollbar{width:9px;}
+.frame.scroll .scroll-body::-webkit-scrollbar-thumb{background:var(--light);border-radius:6px;border:2px solid #fff;}
+.frame img{display:block;width:100%;height:auto;}
+
+/* —— LIGHTBOX —— */
+.zoomable{cursor:zoom-in;}
+.lb{position:fixed;inset:0;z-index:500;display:none;background:rgba(8,8,8,.94);padding:56px 28px 28px;}
+.lb.open{display:flex;align-items:center;justify-content:center;}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;}
+.lb-close{position:absolute;top:18px;right:18px;width:42px;height:42px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.lb-close:hover{background:rgba(255,255,255,.12);}
+
+/* —— CONTACT —— */
+.contact{padding:clamp(80px,9vw,120px) 0 0;border-top:1px solid var(--line-soft);margin-top:clamp(64px,8vw,110px);}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:84px;align-items:start;}
+.contact h2{font-family:var(--font-display);font-weight:800;font-size:clamp(34px,4.6vw,58px);line-height:1.0;letter-spacing:-.025em;margin:20px 0 26px;max-width:11ch;}
+.contact-body{color:var(--muted);max-width:36ch;font-size:15px;line-height:1.65;margin:0;}
+.contact-btn{display:inline-flex;align-items:center;gap:12px;margin-top:26px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:16px 30px;font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:background .18s ease,border-color .18s ease,color .18s ease;}
+.contact-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+.email{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-family:var(--font-mono);font-size:14px;border-bottom:1px solid var(--ink);padding-bottom:4px;}
+.email:hover{color:var(--accent);border-color:var(--accent);}
+.form-card{background:var(--paper-2);border:1px solid var(--line);padding:34px 32px;}
+.form-card .form-sub{font-size:12px;color:var(--muted);margin:8px 0 26px;}
+.field{margin-bottom:18px;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.field label{display:block;margin-bottom:9px;}
+.field input,.field select,.field textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:0;padding:13px 14px;font-family:var(--font-sans);font-size:14px;color:var(--ink);transition:border-color .15s ease;}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink);}
+.field input::placeholder,.field textarea::placeholder{color:#c4c4c4;}
+.field textarea{min-height:118px;resize:vertical;}
+.field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230d0d0d' stroke-width='2'><polyline points='6 9 12 15 18 9'/></svg>");background-repeat:no-repeat;background-position:right 14px center;}
+.send-btn{width:100%;background:var(--ink);color:#fff;border:none;cursor:pointer;padding:17px;font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .18s ease;}
+.send-btn:hover{background:var(--accent);}
+.footbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;border-top:1px solid var(--line-soft);margin-top:96px;padding:24px 0 40px;}
+.share-top{border-bottom:1px solid var(--line-soft);}
+.share-top .wrap{display:flex;justify-content:flex-end;padding-top:18px;padding-bottom:18px;}
+.share{display:flex;align-items:center;gap:10px;}
+.share .lbl{margin-right:2px;}
+.share a,.share button{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--muted);cursor:pointer;padding:0;transition:color .2s,border-color .2s,background .2s;}
+.share a:hover,.share button:hover{color:var(--accent);border-color:var(--accent);}
+.share svg{width:15px;height:15px;}
+.share .copied{position:relative;}
+.share .copied::after{content:"Copied";position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);white-space:nowrap;}
+@media(max-width:600px){.footbar{justify-content:flex-start;}}
+
+.footbar a:hover{color:var(--accent);}
+
+/* —— RESPONSIVE —— */
+@media(max-width:1024px){
+  :root{--pad:40px;}
+  .case-grid{grid-template-columns:1fr;row-gap:54px;}
+  .contact-grid{grid-template-columns:1fr;gap:52px;}
+  .shot,.shot.flip{grid-template-columns:1fr;row-gap:24px;}
+  .shot > *,.shot.flip > *{grid-column:1 !important;}
+  .shot-cap{position:static;}
+  .shot-cap p{max-width:60ch;}
+}
+@media(max-width:760px){
+  :root{--pad:22px;}
+  .nav-links{position:fixed;inset:64px 0 auto 0;background:#fff;flex-direction:column;align-items:flex-start;gap:0;padding:8px 22px 24px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .3s ease;}
+  .nav-links.open{transform:translateY(0);}
+  .nav-links a{padding:14px 0;font-size:13px;width:100%;border-bottom:1px solid var(--line-soft);}
+  .nav-toggle{display:flex;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:8px;}
+  .nav-toggle span{width:22px;height:2px;background:var(--ink);}
+  .case-content{gap:48px;}
+  .field-row{grid-template-columns:1fr;}
+  .stats{gap:32px;}
+}
+
+/* —— PASSWORD GATE —— */
+.gate{position:fixed;inset:0;z-index:999;background:rgba(12,12,12,.5);backdrop-filter:blur(9px) saturate(120%);display:flex;align-items:center;justify-content:center;padding:24px;animation:gateIn .22s ease both;}
+@keyframes gateIn{from{opacity:0}to{opacity:1}}
+@keyframes gateCardIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.gate.hidden{display:none;}
+.gate-card{max-width:440px;width:100%;background:var(--paper);border:1px solid var(--line);box-shadow:0 34px 90px rgba(0,0,0,.32);padding:clamp(28px,4vw,44px);animation:gateCardIn .3s cubic-bezier(.2,.7,.3,1) both;}
+.gate-lock{width:52px;height:52px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink);margin-bottom:24px;}
+.gate-card .lbl{display:block;margin-bottom:14px;}
+.gate-card h2{font-family:var(--font-display);font-weight:300;font-size:31px;line-height:1.14;letter-spacing:-.015em;margin:0 0 12px;}
+.gate-sub{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 28px;max-width:34ch;}
+#gatePw{width:100%;border:1px solid var(--line);border-radius:0;padding:14px;font-family:var(--font-sans);font-size:15px;color:var(--ink);margin-bottom:14px;}
+#gatePw:focus{outline:none;border-color:var(--ink);}
+#gatePw::placeholder{color:#c4c4c4;}
+.gate button{width:100%;background:var(--ink);color:#fff;border:none;cursor:pointer;padding:16px;font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:background .18s ease;}
+.gate button:hover{background:var(--accent);}
+.gate-err{color:var(--accent);font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;margin:14px 0 0;display:none;}
+.gate-err.show{display:block;}
+.gate-back{display:inline-block;margin-top:24px;font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+.gate-back:hover{color:var(--accent);}
+.gate-card{position:relative;}
+.gate-close{position:absolute;top:14px;right:14px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:none;border:1px solid var(--line);border-radius:50%;color:var(--muted);cursor:pointer;padding:0;transition:color .18s,border-color .18s;}
+.gate-close:hover{color:var(--accent);border-color:var(--accent);background:none;}
+.gate-close svg{width:14px;height:14px;}
+
+.shot.wide{grid-template-columns:minmax(0,1fr);row-gap:clamp(24px,2.6vw,34px);}
+.shot.wide > *{grid-column:1 !important;grid-row:auto !important;}
+.shot.wide .shot-cap{position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto 1fr;column-gap:clamp(32px,5vw,80px);align-items:start;max-width:none;}
+.shot.wide .shot-cap .shot-num,.shot.wide .shot-cap h3{grid-column:1;}
+.shot.wide .shot-cap h3{align-self:start;}
+.shot.wide .shot-cap .cap-body{grid-column:2;grid-row:1 / span 2;max-width:60ch;}
+.shot.wide .shot-cap .cap-body > p{margin-top:0;max-width:60ch;}
+.frame.scroll.tall{max-height:820px;}.frame.scroll.tall .scroll-body{max-height:782px;}
+@media(max-width:860px){.shot.wide .shot-cap{display:block;}.shot.wide .shot-cap .cap-body{max-width:none;}}
+/* Download as PDF: print layout */
+.share [data-share="pdf"].busy{opacity:.5;cursor:progress;}
+@media print{
+  @page{margin:12mm;}
+  html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  html{overflow:visible !important;}
+  .nav,.share-top,.gate,.contact,.footbar,.to-top,.nav-toggle,.ba-menu,.cmp-handle,.cmp-hint,.annot-lines{display:none !important;}
+  .shot-cap,.ba-menu{position:static !important;}
+  .shot,.ba,figure,.principle,.impact,.overview,.case-block,.brand-row,.bpanel,.palette,.closeup,.annot,.frame{break-inside:avoid;page-break-inside:avoid;}
+  img{break-inside:avoid;}
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid;}
+  a[href]::after{content:none !important;}
+}
+</style>
+<script src="../theme.js"></script>
+<script src="../to-top.js"></script>
+</head>
+<body>
+
+<!-- PASSWORD GATE -->
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <a class="gate-close" href="../index.html#work" aria-label="Close and return to Selected Works"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg></a>
+    <div class="gate-lock"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="11" width="16" height="10" rx="1.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div>
+    <span class="lbl">Protected Case Study</span>
+    <h2>This project is password-protected.</h2>
+    <p class="gate-sub">Enter the access password to view the BlueDrop Medical case study.</p>
+    <form id="gateForm" autocomplete="off">
+      <input type="password" id="gatePw" placeholder="Enter password" autocomplete="off">
+      <button type="submit">Unlock →</button>
+      <p class="gate-err" id="gateErr">Incorrect password. Please try again.</p>
+    </form>
+    <a class="gate-back" href="../index.html#work">← Return to Selected Works</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html"><b>Fergal Keane</b></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="../index.html#work">Work</a>
+      <a href="../Experience.html">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+      </nav>
+  </div>
+</header>
+
+<main>
+<!-- BACK -->
+<div class="wrap backbar">
+  <a class="back-link" href="../index.html#work">← Selected Works</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" data-screen-label="Hero">
+  <div class="wrap">
+    <div class="hero-banner">
+      <img class="hero-bg" src="../images/bluedrop/BlueDrop_Hero.jpg" alt="A patient sitting on the floor, holding their bare foot">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div>
+          <div class="hero-crown">
+            <span class="est">MedTech · Connected Health</span>
+          </div>
+          <h1 class="hero-title">BlueDrop<span> Medical</span></h1>
+          <p class="hero-tagline">A brand and web identity for an Irish medical-device start-up using connected technology to detect diabetic foot ulcers early, before they cost a limb.</p>
+        </div>
+        <div class="hero-meta">
+          <div><p class="lbl">Year</p><p class="mv">2020</p></div>
+          <div><p class="lbl">Client</p><p class="mv">BlueDrop Medical</p></div>
+          <div><p class="lbl">Role</p><p class="mv">Brand &amp; Digital Designer</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CHALLENGE + SOLUTION + IMPACT -->
+<section class="case-body">
+  <div class="wrap">
+    <div class="case-grid">
+      <aside class="case-meta">
+        <div class="meta-item"><p class="lbl">Scope</p><p class="meta-val">Brand identity, logo development, visual system, website design and digital art direction</p></div>
+        <div class="meta-item"><p class="lbl">Client</p><p class="meta-val">BlueDrop Medical, Galway, Ireland</p></div>
+        <div class="meta-item">
+          <p class="lbl">Deliverables</p>
+          <ul class="check-list">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"></circle><polyline points="8.5 12.2 11 14.7 15.5 9.5"></polyline></svg>Logo &amp; Symbol Design</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"></circle><polyline points="8.5 12.2 11 14.7 15.5 9.5"></polyline></svg>Brand Identity System</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"></circle><polyline points="8.5 12.2 11 14.7 15.5 9.5"></polyline></svg>Colour &amp; Type Palette</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"></circle><polyline points="8.5 12.2 11 14.7 15.5 9.5"></polyline></svg>Marketing Website</li>
+          </ul>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="stats">
+          <div><p class="stat-num">130k–160k</p><p class="lbl">Estimated US diabetes-related amputations a year</p></div>
+          <div><p class="stat-num">$1.8B–$3B</p><p class="lbl">Estimated annual US cost of diabetic foot ulcers</p></div>
+        </div>
+      </aside>
+      <div class="case-content">
+        <div class="case-block">
+          <span class="lbl">The Challenge</span>
+          <h2 class="case-h">A breakthrough device that needed to be trusted at a glance.</h2>
+          <p class="case-p">Diabetic foot ulcers are devastating and expensive. In the USA alone they drive roughly 75,000 amputations a year, with a treatment cost estimated near $17&nbsp;billion. BlueDrop’s home device scans a patient’s feet daily and flags damage early, but as a young start-up they had no identity to carry that promise to clinicians, patients and investors.</p>
+          <p class="case-p">The brand had to feel clinically credible and genuinely human at once: serious enough for the medical world, warm enough for someone managing a lifelong condition at home.</p>
+        </div>
+        <div class="case-block">
+          <span class="lbl">The Solution</span>
+          <h2 class="case-h">One symbol that holds the whole patient journey.</h2>
+          <p class="case-p">The identity is built on a single mark: a water drop, standing for ‘BlueDrop’ and the clinical, diagnostic world, fused with a continuous loop standing for the lifelong patient journey, centred on an eye-like target for early detection. From that symbol flows a calm medical-blue palette, a clean confident wordmark, and a website that turns dense clinical evidence into something approachable.</p>
+        </div>
+        <div class="impact">
+          <span class="lbl">Impact</span>
+          <h2>A complete identity system, from <em>symbol</em> to <em>website</em>, designed to give an early-detection start-up the credibility it needed with clinicians, patients and investors.</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE SYMBOL -->
+<section class="case-section">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lbl">The Symbol</span>
+      <h2 class="sec-title">A mark with meaning built in</h2>
+      <p class="sec-lead">The symbol is an equation: the company, an innovative start-up detecting diabetic foot ulcers, plus the patient journey, lifelong and often life-changing. BlueDrop sits at the heart of that journey, present at every step.</p>
+    </div>
+
+    <div class="symbol">
+      <div class="panel dark">
+        <div class="panel-pad dark"><span class="lbl">Concept</span><h3>Company + Patient Journey = BlueDrop</h3></div>
+        <div class="img-frame"><img class="zoomable" src="../images/bluedrop/BlueDrop_Concept.png" alt="Brand concept: the drop plus the patient-journey loop equals the BlueDrop mark"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-pad"><span class="lbl">Meaning</span><h3>Drop · Loop · Detection</h3></div>
+        <div class="panel-pad" style="padding-top:4px;">
+          <p class="case-p" style="font-size:15px;max-width:38ch;">The <strong style="color:var(--ink-soft)">drop</strong> grounds the name and the clinical world. The <strong style="color:var(--ink-soft)">loop</strong> represents the continuous, lifelong patient journey. At the centre, a <strong style="color:var(--ink-soft)">target / eye</strong> signals the product’s core purpose: catching damage early, before it escalates. Read together, the mark shows where the device sits: a daily check inside a lifelong routine, watching for the first sign of damage.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="construct-pair">
+      <div class="panel">
+        <div class="panel-pad"><span class="lbl">Geometry</span><h3>Grid &amp; proportion</h3></div>
+        <div class="img-frame"><img src="../images/bluedrop/BlueDrop_Construct_Light.png" alt="Geometric construction grid of the BlueDrop symbol"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-pad"><span class="lbl">Construction</span><h3>Gradient build</h3></div>
+        <div class="img-frame"><img src="../images/bluedrop/BlueDrop_Construct_Gradient.png" alt="Geometric construction of the BlueDrop symbol, gradient version"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE IDENTITY -->
+<section class="case-section">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lbl">The Identity</span>
+      <h2 class="sec-title">A flexible, clinical-grade system</h2>
+      <p class="sec-lead">The wordmark splits weight across BLUE and DROP to make the name read instantly, balanced by a light tracked ‘Medical’. Horizontal and stacked lockups cover every placement from website header to device casing.</p>
+    </div>
+
+    <div class="lockups">
+      <div class="panel">
+        <div class="panel-pad"><span class="lbl">Primary Lockup</span><h3>Horizontal</h3></div>
+        <div class="img-frame"><img src="../images/bluedrop/BlueDrop_Lockup_H.png" alt="BlueDrop Medical horizontal logo lockup"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-pad"><span class="lbl">Secondary Lockup</span><h3>Stacked</h3></div>
+        <div class="img-frame"><img src="../images/bluedrop/BlueDrop_Lockup_V.png" alt="BlueDrop Medical stacked logo lockup"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:clamp(48px,5vw,72px);">
+      <span class="lbl" style="display:block;margin-bottom:8px;">Colour Palette</span>
+      <h3 style="font-family:var(--font-display);font-weight:600;font-size:clamp(20px,2vw,24px);letter-spacing:-.01em;margin:0;">Medical blues, with a human accent</h3>
+      <div class="palette">
+        <div class="sw" style="background:#205269;"><p class="sw-name">BlueDrop Dark</p><p class="sw-hex">#205269</p></div>
+        <div class="sw" style="background:#49B7E9;"><p class="sw-name">BlueDrop Light</p><p class="sw-hex">#49B7E9</p></div>
+        <div class="sw" style="background:#405CF5;"><p class="sw-name">BlueDrop Royal</p><p class="sw-hex">#405CF5</p></div>
+        <div class="sw" style="background:#40F5CC;color:#10403a;"><p class="sw-name">Turquoise</p><p class="sw-hex">#40F5CC</p></div>
+        <div class="sw" style="background:#E85F71;"><p class="sw-name">Ketchup</p><p class="sw-hex">#E85F71</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE WEBSITE -->
+<section class="case-section">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lbl">The Website</span>
+      <h2 class="sec-title">Clinical evidence, made approachable</h2>
+      <p class="sec-lead">The marketing site had to speak to three very different audiences (patients, clinicians and investors) on one page. The design leads with a hopeful, human message, then layers in the science, the technology and the team behind it.</p>
+    </div>
+
+    <div class="webshots">
+      <article class="shot wide" data-screen-label="01 Homepage">
+        <div class="shot-cap">
+          <p class="shot-num">Homepage</p>
+          <h3>A hopeful opening, grounded in evidence</h3>
+          <div class="cap-body"><p>‘Taking giant leaps forward… one step at a time’ sets an optimistic tone, then the page steps down into the hard clinical case for early detection and a clear look at the device itself.</p>
+          <div class="shot-tags"><span>Brand Voice</span><span>Evidence</span><span>Product</span></div></div>
+        </div>
+        <div class="frame scroll tall">
+          <div class="frame-bar"><i></i><i></i><i></i><span class="fb-url">bluedropmedical.com</span></div>
+          <div class="scroll-body"><img src="../images/bluedrop/BlueDrop_Web_1.png" alt="BlueDrop Medical homepage, full length" loading="lazy"></div>
+        </div>
+      </article>
+
+      <article class="shot flip" data-screen-label="02 How It Works">
+        <div class="shot-cap">
+          <p class="shot-num">Story &amp; Team</p>
+          <h3>From ‘how it works’ to who’s behind it</h3>
+          <p>A circular ‘Diagnose · Scan · Report · Analyse’ diagram makes the technology legible at a glance, while news, team and consultant testimonials build the credibility a medical start-up lives or dies on.</p>
+          <div class="shot-tags"><span>Explainer</span><span>Credibility</span><span>Team</span></div>
+        </div>
+        <div class="frame scroll">
+          <div class="frame-bar"><i></i><i></i><i></i><span class="fb-url">bluedropmedical.com</span></div>
+          <div class="scroll-body"><img src="../images/bluedrop/BlueDrop_Web_2.png" alt="BlueDrop Medical homepage variant with How It Works, team and news" loading="lazy"></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <p class="lbl">Get In Touch</p>
+        <h2>Let’s craft something meaningful together.</h2>
+        <a class="contact-btn" href="../index.html#contact">Contact Me<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h13"></path><polyline points="12.5 5.5 19 12 12.5 18.5"></polyline></svg></a>
+      </div>
+      
+    </div>
+    <div class="footbar">
+      <p class="lbl">© 2026 Design by Fergal Keane</p>
+      <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;"><a class="lbl" href="../index.html#work">Back to Selected Works ↗</a><a class="lbl" href="../privacy.html">Privacy ↗</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+  /* Password gate: the password itself is not stored here, only a salted PBKDF2 fingerprint of it.
+     This hides the password but not the page content; it is not real access control. */
+  (function(){
+    var SALT='2adff3206cc7aa43a39eeaa229f0da84',HASH='c1ec5e30635ff627ddd6445c17299ec440f30e003d420f968fb727eacf9f5e41',ITER=150000;
+    var gate=document.getElementById('gate');
+    {
+      document.documentElement.style.overflow='hidden';
+      var f=document.getElementById('gateForm'),pw=document.getElementById('gatePw'),err=document.getElementById('gateErr');
+      function bytes(hex){var a=new Uint8Array(hex.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(hex.substr(i*2,2),16);return a;}
+      function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2);}).join('');}
+      function check(v){var enc=new TextEncoder();return crypto.subtle.importKey('raw',enc.encode(v),'PBKDF2',false,['deriveBits'])
+        .then(function(k){return crypto.subtle.deriveBits({name:'PBKDF2',salt:bytes(SALT),iterations:ITER,hash:'SHA-256'},k,256);})
+        .then(function(b){return hex(b)===HASH;});}
+      f.addEventListener('submit',function(e){e.preventDefault();
+        var ok=function(){gate.classList.add('hidden');document.documentElement.style.overflow='';},
+            no=function(){err.classList.add('show');pw.value='';pw.focus();};
+        if(!window.crypto||!crypto.subtle){no();return;}
+        check(pw.value.trim().toLowerCase()).then(function(m){m?ok():no();},no);
+      });
+      pw.focus();
+    }
+  })();
+
+  const tgl=document.getElementById('navToggle'),lk=document.getElementById('navLinks');
+  if(tgl){tgl.addEventListener('click',()=>lk.classList.toggle('open'));
+    lk.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>lk.classList.remove('open')));}
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lb-close" id="lbClose" aria-label="Close"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg></button>
+  <img id="lbImg" alt="">
+</div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),im=document.getElementById('lbImg');
+  function close(){lb.classList.remove('open');im.removeAttribute('src');document.body.style.overflow='';}
+  document.querySelectorAll('img.zoomable').forEach(function(t){
+    t.addEventListener('click',function(){im.src=t.src;im.alt=t.alt;lb.classList.add('open');document.body.style.overflow='hidden';});
+  });
+  document.getElementById('lbClose').addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target!==im)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close();});
+})();
+</script>
+
+<script>
+/* Download as PDF: load every image, use a clean print layout, then open the browser's Save as PDF dialog. */
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('[data-share="pdf"]'));if(!btns.length)return;
+  var saved=null;
+  function loadAll(){
+    var imgs=[].slice.call(document.images);
+    imgs.forEach(function(i){if(i.loading==='lazy')i.loading='eager';});
+    return Promise.all(imgs.map(function(i){return i.complete?0:new Promise(function(r){i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true});setTimeout(r,8000);});}));
+  }
+  window.addEventListener('beforeprint',function(){
+    if(window.__printing)return;window.__printing=true;saved=document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme','light');
+    window.dispatchEvent(new Event('resize'));
+  });
+  window.addEventListener('afterprint',function(){
+    window.__printing=false;
+    if(saved===null)document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',saved);
+    window.dispatchEvent(new Event('resize'));
+  });
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    if(b.classList.contains('busy'))return;b.classList.add('busy');
+    loadAll().then(function(){b.classList.remove('busy');window.print();});
+  });});
+})();
+</script>
+</body></html>
